@@ -6,22 +6,23 @@
 Summary:	Library for creating and reading trace-cmd data files
 Summary(pl.UTF-8):	Biblioteka do tworzenia i odczytu plików danych trace-cmd
 Name:		libtracecmd
-Version:	1.4.0
+Version:	1.5.5
 Release:	1
 License:	LGPL v2.1
 Group:		Libraries
 Source0:	https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/snapshot/trace-cmd-%{name}-%{version}.tar.gz
-# Source0-md5:	ca43732c21031ff310cc8107461fb7ed
+# Source0-md5:	60276486067bbb18aa14efc28f6a60d7
 URL:		https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/
 %{?with_apidocs:BuildRequires:	asciidoc}
-BuildRequires:	libtraceevent-devel >= 1.5
-BuildRequires:	libtracefs-devel >= 1.6
+BuildRequires:	gcc >= 5:3.2
+BuildRequires:	libtraceevent-devel >= 1.9
+BuildRequires:	libtracefs-devel >= 1.8
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	zlib-devel
 BuildRequires:	zstd-devel >= 1.4.0
-Requires:	libtraceevent >= 1.5
-Requires:	libtracefs >= 1.6
+Requires:	libtraceevent >= 1.9
+Requires:	libtracefs >= 1.8
 Requires:	zstd >= 1.4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -36,7 +37,7 @@ Summary:	Header files for libtracecmd library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libtracecmd
 Group:		Development/Libraries
 Requires:	%{name} = %{version}-%{release}
-Requires:	libtracefs-devel >= 1.6
+Requires:	libtracefs-devel >= 1.8
 
 %description devel
 Header files for libtracecmd library.
@@ -118,12 +119,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc README
-%attr(755,root,root) %{_libdir}/libtracecmd.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libtracecmd.so.1
+%{_libdir}/libtracecmd.so.*.*.*
+%ghost %{_libdir}/libtracecmd.so.1
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libtracecmd.so
+%{_libdir}/libtracecmd.so
 %{_includedir}/trace-cmd
 %{_pkgconfigdir}/libtracecmd.pc
 %if %{with apidocs}

@@ -6,12 +6,12 @@
 Summary:	Library for creating and reading trace-cmd data files
 Summary(pl.UTF-8):	Biblioteka do tworzenia i odczytu plików danych trace-cmd
 Name:		libtracecmd
-Version:	1.5.5
+Version:	1.5.6
 Release:	1
 License:	LGPL v2.1
 Group:		Libraries
 Source0:	https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/snapshot/trace-cmd-%{name}-%{version}.tar.gz
-# Source0-md5:	60276486067bbb18aa14efc28f6a60d7
+# Source0-md5:	4ee7f915cfa10abb13a13f8cd2eb5fbe
 URL:		https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/
 %{?with_apidocs:BuildRequires:	asciidoc}
 BuildRequires:	gcc >= 5:3.2

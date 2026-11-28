@@ -21,9 +21,9 @@ BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	zlib-devel
 BuildRequires:	zstd-devel >= 1.4.0
-Requires:	libtraceevent >= 1.9
-Requires:	libtracefs >= 1.8
-Requires:	zstd >= 1.4.0
+Requires:	libtraceevent%{?_isa} >= 1.9
+Requires:	libtracefs%{?_isa} >= 1.8
+Requires:	zstd%{?_isa} >= 1.4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -36,8 +36,8 @@ Biblioteka do tworzenia i odczytu plików danych trace-cmd.
 Summary:	Header files for libtracecmd library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libtracecmd
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libtracefs-devel >= 1.8
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libtracefs-devel%{?_isa} >= 1.8
 
 %description devel
 Header files for libtracecmd library.
@@ -49,7 +49,7 @@ Pliki nagłówkowe biblioteki libtracecmd.
 Summary:	Static libtracecmd library
 Summary(pl.UTF-8):	Statyczna biblioteka libtracecmd
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libtracecmd library.
